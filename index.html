@@ -5,10 +5,10 @@
   <meta name="google-site-verification" content="vLjMeQhKTo7xJLY5sKmgVbqslqbuROeH519wkq0kv80" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Alvin Abdul (Choutenshi) - Personal Site</title>
-  <meta name="description" content="Alvin Abdul, also known as Choutenshi: an Indonesian student interested in programming, chess, music, and technology." />
-  <meta property="og:title" content="Alvin Abdul - Choutenshi">
-  <meta property="og:description" content="Alvin Abdul (Choutenshi) — student, programmer, chess player, and music enthusiast.">
+  <title>Choutenshi</title>
+  <meta name="description" content="Choutenshi writes code, plays music, and writes essays—from small GitHub projects to philosophical ideas.">
+  <meta property="og:title" content="Choutenshi">
+  <meta property="og:description" content="I write code, play music, and write essays of my own. That's pretty much who I am.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://choutenshi.github.io/">
   <meta property="og:image" content="https://choutenshi.github.io/images/chess.gif">
@@ -18,8 +18,8 @@
   <meta property="og:image:height" content="201">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Choutenshi's Website">
-  <meta name="twitter:description" content="Alvin Abdul (Choutenshi) — student, programmer, chess player, and music enthusiast.">
+  <meta name="twitter:title" content="Choutenshi">
+  <meta name="twitter:description" content="I write code, play music, and write essays of my own. That's pretty much who I am.">
   <meta name="twitter:image" content="https://choutenshi.github.io/images/chess.gif">
   <meta name="twitter:image:alt" content="A chess animation representing Choutenshi's interests">
   <meta name="theme-color" content="#050505">
@@ -207,8 +207,7 @@
       color: var(--text);
     }
 
-    .intro,
-    .projects {
+    .intro {
       margin: 0 0 18px;
       color: var(--muted);
       font-size: 13px;
@@ -228,8 +227,6 @@
       line-height: 1.65;
       width: 100%;
     }
-
-    .prompt { color: var(--accent); margin-right: 8px; }
 
     a { 
       color: var(--text); 
@@ -258,6 +255,7 @@
       font: inherit;
       font-size: 12px;
       cursor: pointer;
+      transition: all 0.2s ease;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -266,6 +264,9 @@
       border-color: var(--accent);
       background: rgba(255, 141, 160, 0.15);
       color: white;
+      text-shadow: 0 0 10px var(--accent-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 141, 160, 0.2);
     }
 
     .links-grid {
@@ -355,8 +356,8 @@
 
   <main class="terminal" id="main-terminal" aria-labelledby="main-heading">
     <div class="header">Alvin Abdul · Choutenshi</div>
-    <h1 id="main-heading">Hi, I’m Alvin Abdul.</h1>
-    <p class="intro">I’m an Indonesian student known online as Choutenshi. I’m interested in programming, chess, music, and technology.</p>
+    <h1 id="main-heading">Hi, I'm Choutenshi.</h1>
+    <p class="intro">I write code, play music, and write essays of my own. That's pretty much who I am. I use Arch, by the way, and I occasionally share things I've been working on online, from little GitHub projects to philosophical essays. I guess I just enjoy creating things, I dunno. Here are my links, give it a visit.</p>
     <h2 class="section-title">Find me online</h2>
     <nav id="terminal-body" class="links-grid" aria-label="Social and contact links">
       <div class="line link-line"><a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a></div>
@@ -368,8 +369,6 @@
       <div class="line link-line"><a href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer">Saweria</a></div>
       <div class="line link-line"><a href="mailto:choutenshi@proton.me">Email</a></div>
     </nav>
-    <h2 class="section-title">Projects</h2>
-    <p class="projects">I share programming projects and experiments on <a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     <div class="footer" id="footer-area">maybe it's a dream, maybe nothing else is real. But it doesn't change a thing, if I tell u how I feel.</div>
   </main>
   <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
@@ -383,6 +382,38 @@
   const terminal = document.getElementById('main-terminal');
   const bodyMain = document.getElementById('body-main');
   let hasEntered = false;
+  const typingTargets = [...terminal.querySelectorAll('.header, h1, .intro, .section-title, #terminal-body a, .footer')]
+    .map(element => ({ element, text: element.textContent }));
+
+  function typeText(targetIndex = 0) {
+    if (reducedMotion.matches) {
+      for (const target of typingTargets) target.element.textContent = target.text;
+      return;
+    }
+
+    if (targetIndex >= typingTargets.length) return;
+
+    const { element, text } = typingTargets[targetIndex];
+    const characters = Array.from(text);
+    let characterIndex = 0;
+    element.textContent = '';
+    element.classList.add('cursor');
+
+    function typeCharacter() {
+      if (characterIndex >= characters.length) {
+        element.classList.remove('cursor');
+        setTimeout(() => typeText(targetIndex + 1), 90);
+        return;
+      }
+
+      element.textContent += characters[characterIndex++];
+      let delay = Math.random() * 32 + 12;
+      if (Math.random() < 0.07) delay += Math.random() * 150 + 70;
+      setTimeout(typeCharacter, delay);
+    }
+
+    typeCharacter();
+  }
   
   overlay.addEventListener('click', async () => {
     if (hasEntered) return;
@@ -396,6 +427,7 @@
     setTimeout(() => {
       overlay.style.display = 'none';
       terminal.classList.add('visible');
+      typeText();
     }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
 
     try {
