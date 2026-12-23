@@ -270,10 +270,11 @@
     }
 
     .links-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 92px);
-      gap: 8px;
-      justify-content: start;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 8px;
+      row-gap: 8px;
+      justify-content: flex-start;
     }
 
     .line.link-line {
@@ -292,8 +293,7 @@
       line-height: 1.4;
       transition: all 0.2s ease;
       white-space: nowrap;
-      width: 100%;
-      text-align: center;
+      text-align: left;
     }
 
     .line.link-line a:hover {
@@ -327,7 +327,8 @@
       }
 
       .links-grid {
-        grid-template-columns: repeat(2, 92px);
+        column-gap: 8px;
+        row-gap: 8px;
       }
 
     }
