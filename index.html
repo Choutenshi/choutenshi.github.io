@@ -1,25 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <link rel="canonical" href="https://choutenshi.github.io/">
   <meta name="google-site-verification" content="vLjMeQhKTo7xJLY5sKmgVbqslqbuROeH519wkq0kv80" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Alvin Abdul (Choutenshi) - Personal Site</title>
-  <meta name="description" content="Choutenshi’s personal site; Alvin worked day and night just to prepare this quote-unquote landpage.. would you open it?.. follow him everywhere!! appreciatedd thanks so much!" />
+  <meta name="description" content="Alvin Abdul, also known as Choutenshi: an Indonesian student interested in programming, chess, music, and technology." />
   <meta property="og:title" content="Alvin Abdul - Choutenshi">
-  <meta property="og:description" content="Welcome to The Wired, this was made by Choutenshi himself, kinda..">
+  <meta property="og:description" content="Alvin Abdul (Choutenshi) — student, programmer, chess player, and music enthusiast.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://choutenshi.github.io/">
-  <meta property="og:image" content="/images/chess.gif">
+  <meta property="og:image" content="https://choutenshi.github.io/images/chess.gif">
+  <meta property="og:image:alt" content="A chess animation representing Choutenshi's interests">
   <meta property="og:image:type" content="image/gif">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image:width" content="448">
+  <meta property="og:image:height" content="201">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Choutenshi's Website">
-  <meta name="twitter:description" content="Welcome to The Wired, this was made by Choutenshi himself, kinda..">
+  <meta name="twitter:description" content="Alvin Abdul (Choutenshi) — student, programmer, chess player, and music enthusiast.">
+  <meta name="twitter:image" content="https://choutenshi.github.io/images/chess.gif">
+  <meta name="twitter:image:alt" content="A chess animation representing Choutenshi's interests">
   <meta name="theme-color" content="#050505">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <link rel="icon" type="image/jpeg" href="/images/resized-Choutenshi.jpg">
 
@@ -80,13 +84,15 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       position: relative;
     }
 
@@ -113,10 +119,20 @@
       justify-content: center;
       cursor: pointer;
       color: var(--accent);
+      border: 0;
+      padding: 24px;
+      font-family: inherit;
       text-transform: uppercase;
       letter-spacing: 5px;
       font-size: 14px;
       transition: opacity 0.3s ease;
+    }
+
+    #overlay:focus-visible,
+    .mute-button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
 
     .glitch-flash {
@@ -153,6 +169,7 @@
     .terminal {
       position: relative;
       width: min(810px, 90vw);
+      margin: 32px 0;
       background: var(--glass);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -168,6 +185,14 @@
       visibility: visible;
     }
 
+    .no-js .terminal {
+      visibility: visible;
+    }
+
+    .no-js #overlay {
+      display: none;
+    }
+
     .header {
       font-size: 12.5px;
       color: var(--muted);
@@ -176,11 +201,31 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 30px);
+      color: var(--text);
+    }
+
+    .intro,
+    .projects {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .section-title {
+      margin: 22px 0 10px;
+      font-size: 12.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
     #terminal-body {
       font-size: 13.3px;
       line-height: 1.65;
-      white-space: pre-wrap;
-      min-height: 200px;
       width: 100%;
     }
 
@@ -198,6 +243,29 @@
       color: var(--accent);
       text-shadow: 0 0 10px var(--accent-glow);
       transform: translateY(-2px);
+    }
+
+    .mute-button {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 20;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(10, 10, 12, 0.9);
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .mute-button:hover {
+      border-color: var(--accent);
+      background: rgba(255, 141, 160, 0.15);
+      color: white;
     }
 
     .links-grid {
@@ -222,6 +290,7 @@
       font-size: 11.5px;
       line-height: 1.4;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .line.link-line a:hover {
@@ -236,7 +305,7 @@
       font-size: 10.5px;
       color: rgba(255,255,255,0.3);
       text-align: center;
-      opacity: 0;
+      opacity: 1;
       transition: opacity 1s ease 0.5s;
     }
 
@@ -248,72 +317,105 @@
     @keyframes blink { 50% { opacity: 0; } }
     .fade-in { opacity: 1 !important; }
     .line { margin-bottom: 4px; display: block; }
-    .seo-content {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
+    @media (max-width: 600px) {
+      .terminal {
+        width: min(100% - 28px, 810px);
+        padding: 22px 18px;
+      }
+
+      .links-grid {
+        grid-template-columns: repeat(2, max-content);
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      #matrix-canvas {
+        display: none;
+      }
+    }
 
   </style>
 </head>
 <body id="body-main">
 
-  <div class="seo-content">
-    <h1>Alvin Abdul</h1>
-    <p>
-    High school student, chess player, programmer,
-    pianist, technology enthusiast and musician.
-    </p>
-
-    <a href="https://github.com/choutenshi">GitHub</a>
-    <a href="https://www.instagram.com/_choutenshi/">Instagram</a>
-    <a href="https://www.youtube.com/@Choutenshii">YouTube</a>
-    <a href="https://www.reddit.com/user/Choutenz/">Reddit</a>
-    <a href="https://x.com/Choutenzhi">X</a>
-    <a href="https://www.linkedin.com/in/choutenshi">LinkedIn</a>
-    <a href="https://www.tiktok.com/@_choutenshi">Tiktok</a>
-    <a href="https://www.chess.com/member/choutenshi">Chess.com</a>
-    <a href="https://lichess.org/@/AlvinIzayoi">Lichess</a>
-    <a href="https://soundcloud.com/choutenshi">SoundCloud</a>
-  </div>
-
-  <div id="overlay">Connect to the Wired</div>
+  <button id="overlay" type="button" aria-controls="main-terminal" aria-expanded="false">Connect to the Wired</button>
 
   <div id="bg-layer"></div>
   <canvas id="matrix-canvas"></canvas>
 
-  <audio id="bg-music" loop>
+  <audio id="bg-music" loop preload="none">
     <source src="/images/lain.mp3" type="audio/mpeg">
   </audio>
 
-  <div class="terminal" id="main-terminal">
+  <main class="terminal" id="main-terminal" aria-labelledby="main-heading">
     <div class="header">Alvin Abdul · Choutenshi</div>
-    <div id="terminal-body"></div>
+    <h1 id="main-heading">Hi, I’m Alvin Abdul.</h1>
+    <p class="intro">I’m an Indonesian student known online as Choutenshi. I’m interested in programming, chess, music, and technology.</p>
+    <h2 class="section-title">Find me online</h2>
+    <nav id="terminal-body" class="links-grid" aria-label="Social and contact links">
+      <div class="line link-line"><a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div class="line link-line"><a href="https://www.youtube.com/@Choutenshii" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+      <div class="line link-line"><a href="https://x.com/choutenzhi" target="_blank" rel="noopener noreferrer">X</a></div>
+      <div class="line link-line"><a href="https://discord.gg/WNNrdNFztG" target="_blank" rel="noopener noreferrer">Discord</a></div>
+      <div class="line link-line"><a href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      <div class="line link-line"><a href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer">Reddit</a></div>
+      <div class="line link-line"><a href="https://www.linkedin.com/in/choutenshi" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      <div class="line link-line"><a href="https://www.tiktok.com/@_choutenshi" target="_blank" rel="noopener noreferrer">TikTok</a></div>
+      <div class="line link-line"><a href="https://www.chess.com/member/choutenshi" target="_blank" rel="noopener noreferrer">Chess.com</a></div>
+      <div class="line link-line"><a href="https://lichess.org/@/AlvinIzayoi" target="_blank" rel="noopener noreferrer">Lichess</a></div>
+      <div class="line link-line"><a href="https://soundcloud.com/choutenshi" target="_blank" rel="noopener noreferrer">SoundCloud</a></div>
+      <div class="line link-line"><a href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer">Saweria</a></div>
+      <div class="line link-line"><a href="mailto:choutenshi@proton.me">Email</a></div>
+    </nav>
+    <h2 class="section-title">Projects</h2>
+    <p class="projects">I share programming projects and experiments on <a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     <div class="footer" id="footer-area">maybe it's a dream, maybe nothing else is real. But it doesn't change a thing, if I tell u how I feel.</div>
-  </div>
+  </main>
+  <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
 
 <script>
+  document.documentElement.classList.remove('no-js');
   const overlay = document.getElementById('overlay');
   const music = document.getElementById('bg-music');
+  const muteButton = document.getElementById('mute-button');
   const bg = document.getElementById('bg-layer');
   const terminal = document.getElementById('main-terminal');
   const bodyMain = document.getElementById('body-main');
+  let hasEntered = false;
   
-  overlay.addEventListener('click', () => {
-    music.play();
+  overlay.addEventListener('click', async () => {
+    if (hasEntered) return;
+    hasEntered = true;
+    startMatrix();
     bodyMain.classList.add('glitch-flash');
+    overlay.setAttribute('aria-expanded', 'true');
+    muteButton.hidden = false;
     overlay.style.opacity = '0';
     
     setTimeout(() => {
       overlay.style.display = 'none';
       terminal.classList.add('visible');
-      typeWriter();
-    }, 400);
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+
+    try {
+      await music.play();
+    } catch (error) {
+      console.error('Background audio could not be played:', error);
+    }
   });
 
   document.addEventListener('mousemove', (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
     const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
     bg.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
@@ -322,6 +424,8 @@
   const canvas = document.getElementById('matrix-canvas');
   const ctx = canvas.getContext('2d');
   let width, height, columns, drops;
+  let matrixFrame = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -333,6 +437,8 @@
   resize();
 
   function drawMatrix() {
+    matrixFrame = null;
+    if (!hasEntered || document.hidden || reducedMotion.matches) return;
     ctx.fillStyle = 'rgba(5, 5, 5, 0.15)';
     ctx.fillRect(0, 0, width, height);
     ctx.fillStyle = '#ff8da0';
@@ -344,105 +450,46 @@
       if (drops[i] * 20 > height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
-    requestAnimationFrame(drawMatrix);
+    matrixFrame = requestAnimationFrame(drawMatrix);
   }
-  requestAnimationFrame(drawMatrix);
 
-  const commands = [
-    { type: 'cmd', text: 'whoami' },
-    { type: 'text', text: 'name: Alvin Abdul' },
-    { type: 'text', text: 'status: high school student, alive' },
-    { type: 'text', text: 'hobbies: chess · tech · music' },
-    { type: 'text', text: 'aka: Choutenshi' },
-    { type: 'br' },
-    { type: 'cmd', text: 'cat links.txt' },
-    { type: 'link', text: 'GitHub', url: 'https://github.com/choutenshi' },
-    { type: 'link', text: 'YouTube', url: 'https://www.youtube.com/@Choutenshii' },
-    { type: 'link', text: 'Twitter', url: 'https://twitter.com/choutenzhi' },
-    { type: 'link', text: 'Discord', url: 'https://discord.gg/WNNrdNFztG' },
-    { type: 'link', text: 'Instagram', url: 'https://www.instagram.com/_choutenshi/' },
-    { type: 'link', text: 'Reddit', url: 'https://www.reddit.com/user/Choutenz/' },
-    { type: 'link', text: 'Saweria', url: 'https://saweria.co/choutenshi' },
-    { type: 'link', text: 'Email', url: 'mailto:choutenshi@proton.me' }
-  ];
-
-  const terminalBody = document.getElementById('terminal-body');
-  const footer = document.getElementById('footer-area');
-  let cmdIndex = 0;
-  let linksGrid = null;
-
-  function typeWriter() {
-    if (cmdIndex >= commands.length) {
-      footer.classList.add('fade-in');
-      return;
+  function startMatrix() {
+    if (matrixFrame === null && hasEntered && !document.hidden && !reducedMotion.matches) {
+      matrixFrame = requestAnimationFrame(drawMatrix);
     }
+  }
 
-    const item = commands[cmdIndex];
-    const div = document.createElement('div');
-    div.className = item.type === 'link' ? 'line link-line' : 'line';
-
-    if (item.type === 'link') {
-      if (!linksGrid) {
-        linksGrid = document.createElement('div');
-        linksGrid.className = 'links-grid';
-        terminalBody.appendChild(linksGrid);
-      }
-      linksGrid.appendChild(div);
-    } else {
-      terminalBody.appendChild(div);
+  function stopMatrix() {
+    if (matrixFrame !== null) {
+      cancelAnimationFrame(matrixFrame);
+      matrixFrame = null;
     }
+  }
 
-    if (item.type === 'cmd') {
-      const p = document.createElement('span');
-      p.className = 'prompt';
-      p.textContent = '$ ';
-      div.appendChild(p);
-    }
+  reducedMotion.addEventListener('change', () => {
+    stopMatrix();
+    startMatrix();
+  });
 
-    if (item.type === 'br') {
-      div.innerHTML = '&nbsp;';
-      cmdIndex++;
-      setTimeout(typeWriter, 40);
-      return;
-    }
+  muteButton.addEventListener('click', () => {
+    music.muted = !music.muted;
+    muteButton.textContent = music.muted ? 'Unmute' : 'Mute';
+    muteButton.setAttribute('aria-pressed', String(music.muted));
+  });
 
-    let content = item.type === 'link' ? item.text : item.text;
-    let charIndex = 0;
-    let targetNode = div;
-
-    if (item.type === 'link') {
-      const a = document.createElement('a');
-      a.href = item.url;
-      a.target = "_blank";
-      div.appendChild(a);
-      targetNode = a;
-    }
-
-    div.classList.add('cursor');
-
-    function typeChar() {
-      if (charIndex < content.length) {
-        targetNode.textContent += content.charAt(charIndex);
-        charIndex++;
-        let delay = Math.random() * 25 + 5; 
-        if (Math.random() < 0.05) delay += 120; 
-        setTimeout(typeChar, delay);
-      } else {
-        div.classList.remove('cursor');
-        cmdIndex++;
-        setTimeout(typeWriter, 50);
-      }
-    }
-    typeChar();
-}
-
-document.addEventListener("visibilitychange", async () => {
+document.addEventListener('visibilitychange', async () => {
     if (document.hidden) {
+        stopMatrix();
         music.pause();
     } else {
-        try {
-            await music.play();
-        } catch (_) {}
+        startMatrix();
+        if (hasEntered && !music.muted) {
+            try {
+                await music.play();
+            } catch (error) {
+                console.error('Background audio could not be resumed:', error);
+            }
+        }
     }
 });
 </script>
