@@ -269,10 +269,10 @@
     }
 
     .links-grid {
-      display: grid;
-      grid-template-columns: repeat(4, max-content);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
       gap: 8px;
-      justify-content: start;
     }
 
     .line.link-line {
@@ -323,10 +323,6 @@
         padding: 22px 18px;
       }
 
-      .links-grid {
-        grid-template-columns: repeat(2, max-content);
-        gap: 8px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -369,11 +365,6 @@
       <div class="line link-line"><a href="https://discord.gg/WNNrdNFztG" target="_blank" rel="noopener noreferrer">Discord</a></div>
       <div class="line link-line"><a href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
       <div class="line link-line"><a href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer">Reddit</a></div>
-      <div class="line link-line"><a href="https://www.linkedin.com/in/choutenshi" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <div class="line link-line"><a href="https://www.tiktok.com/@_choutenshi" target="_blank" rel="noopener noreferrer">TikTok</a></div>
-      <div class="line link-line"><a href="https://www.chess.com/member/choutenshi" target="_blank" rel="noopener noreferrer">Chess.com</a></div>
-      <div class="line link-line"><a href="https://lichess.org/@/AlvinIzayoi" target="_blank" rel="noopener noreferrer">Lichess</a></div>
-      <div class="line link-line"><a href="https://soundcloud.com/choutenshi" target="_blank" rel="noopener noreferrer">SoundCloud</a></div>
       <div class="line link-line"><a href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer">Saweria</a></div>
       <div class="line link-line"><a href="mailto:choutenshi@proton.me">Email</a></div>
     </nav>
