@@ -270,10 +270,10 @@
     }
 
     .links-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: repeat(4, max-content);
       gap: 8px;
+      justify-content: start;
     }
 
     .line.link-line {
@@ -322,6 +322,10 @@
       .terminal {
         width: min(100% - 28px, 810px);
         padding: 22px 18px;
+      }
+
+      .links-grid {
+        grid-template-columns: repeat(2, max-content);
       }
 
     }
@@ -382,37 +386,30 @@
   const terminal = document.getElementById('main-terminal');
   const bodyMain = document.getElementById('body-main');
   let hasEntered = false;
-  const typingTargets = [...terminal.querySelectorAll('.header, h1, .intro, .section-title, #terminal-body a, .footer')]
-    .map(element => ({ element, text: element.textContent }));
+  const intro = terminal.querySelector('.intro');
+  const introText = intro.textContent;
 
-  function typeText(targetIndex = 0) {
-    if (reducedMotion.matches) {
-      for (const target of typingTargets) target.element.textContent = target.text;
-      return;
-    }
+  function typeIntro() {
+    if (reducedMotion.matches) return;
 
-    if (targetIndex >= typingTargets.length) return;
-
-    const { element, text } = typingTargets[targetIndex];
-    const characters = Array.from(text);
+    const characters = Array.from(introText);
     let characterIndex = 0;
-    element.textContent = '';
-    element.classList.add('cursor');
+    intro.textContent = '';
+    intro.classList.add('cursor');
 
     function typeCharacter() {
       if (characterIndex >= characters.length) {
-        element.classList.remove('cursor');
-        setTimeout(() => typeText(targetIndex + 1), 90);
+        intro.classList.remove('cursor');
         return;
       }
 
-      element.textContent += characters[characterIndex++];
-      let delay = Math.random() * 32 + 12;
-      if (Math.random() < 0.07) delay += Math.random() * 150 + 70;
+      intro.textContent += characters[characterIndex++];
+      let delay = Math.random() * 16 + 12;
+      if (Math.random() < 0.04) delay += Math.random() * 130 + 90;
       setTimeout(typeCharacter, delay);
     }
 
-    typeCharacter();
+    setTimeout(typeCharacter, 120);
   }
   
   overlay.addEventListener('click', async () => {
@@ -427,7 +424,7 @@
     setTimeout(() => {
       overlay.style.display = 'none';
       terminal.classList.add('visible');
-      typeText();
+      typeIntro();
     }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
 
     try {
