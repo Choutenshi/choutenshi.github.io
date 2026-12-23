@@ -277,10 +277,9 @@
     }
 
     .links-grid {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 8px;
-      row-gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, max-content);
+      gap: 8px;
       justify-content: flex-start;
     }
 
