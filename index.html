@@ -1,581 +1,472 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08070a">
-  <meta name="description" content="A personal corner of the internet by Choutenshi — exploring chess, technology, music, and everything in between.">
   <link rel="canonical" href="https://choutenshi.github.io/">
-  <link rel="icon" type="image/jpeg" href="/images/resized-Choutenshi.jpg">
-  <title>Choutenshi — A Personal Space on the Internet</title>
-
+  <meta name="google-site-verification" content="vLjMeQhKTo7xJLY5sKmgVbqslqbuROeH519wkq0kv80" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alvin Abdul (Choutenshi) - Personal Site</title>
+  <meta name="description" content="Choutenshi’s personal site; Alvin worked day and night just to prepare this quote-unquote landpage.. would you open it?.. follow him everywhere!! appreciatedd thanks so much!" />
+  <meta property="og:title" content="Alvin Abdul - Choutenshi">
+  <meta property="og:description" content="Welcome to The Wired, this was made by Choutenshi himself, kinda..">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://choutenshi.github.io/">
-  <meta property="og:title" content="Choutenshi — A Personal Space on the Internet">
-  <meta property="og:description" content="A little corner of the Wired. Chess, technology, music, and whatever comes next.">
-  <meta property="og:image" content="https://choutenshi.github.io/images/chess.gif">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Choutenshi — A Personal Space on the Internet">
-  <meta name="twitter:description" content="A little corner of the Wired. Chess, technology, music, and whatever comes next.">
+  <meta property="og:image" content="/images/chess.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Choutenshi's Website">
+  <meta name="twitter:description" content="Welcome to The Wired, this was made by Choutenshi himself, kinda..">
+  <meta name="theme-color" content="#050505">
+
+  <link rel="icon" type="image/jpeg" href="/images/resized-Choutenshi.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "@id":"https://choutenshi.github.io/#person",
+  "name":"Alvin Abdul",
+  "alternateName":"Choutenshi",
+  "url":"https://choutenshi.github.io",
+  "description": "Indonesian high school student interested in programming, Linux, chess, music, and technology.",
+  "image": "https://choutenshi.github.io/images/resized-Choutenshi.jpg",
+  "mainEntityOfPage": "https://choutenshi.github.io/",
+  "email": "mailto:choutenshi@proton.me",
+  "sameAs":[
+    "https://github.com/choutenshi",
+    "https://www.instagram.com/_choutenshi/",
+    "https://www.youtube.com/@Choutenshii",
+    "https://www.reddit.com/user/Choutenz/",
+    "https://x.com/choutenzhi",
+    "https://www.linkedin.com/in/choutenshi",
+    "https://www.tiktok.com/@_choutenshi",
+    "https://www.chess.com/member/choutenshi",
+    "https://lichess.org/@/AlvinIzayoi",
+    "https://www.quora.com/profile/Choutenshi",
+    "https://choutenshi.quora.com/",
+    "https://soundcloud.com/choutenshi"
+  ]
+}
+</script>
+  
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #08070a;
-      --panel: rgba(13, 11, 16, .88);
-      --panel-soft: rgba(255, 255, 255, .035);
-      --line: rgba(255, 220, 231, .13);
-      --text: #f8eaf0;
-      --muted: #c4aab5;
-      --dim: #887680;
-      --pink: #ff91ad;
-      --pink-bright: #ffc0d0;
-      --glow: rgba(255, 145, 173, .24);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-family: var(--mono);
-      background: var(--bg);
-      color: var(--text);
+      --bg: #050505;
+      --glass: rgba(10, 10, 12, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #ffe4ec;
+      --muted: #ffb6c1;
+      --accent: #ff8da0;
+      --accent-glow: rgba(255, 141, 160, 0.6);
+      --font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    * { box-sizing: border-box; }
+
+    body {
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    }
+
+    a {
+    user-select: text;
+    -webkit-user-select: text;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(105, 34, 68, .22), transparent 42rem),
-        radial-gradient(ellipse at 85% 80%, rgba(48, 35, 92, .16), transparent 38rem),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
     }
 
-    a { color: inherit; }
-    button { font: inherit; }
-    button:focus-visible, a:focus-visible {
-      outline: 2px solid var(--pink-bright);
-      outline-offset: 4px;
+    #bg-layer {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('https://i.pinimg.com/originals/5c/a5/79/5ca579ef2ba2e2f33618822bf0b08480.gif') center/cover no-repeat;
+      z-index: 0;
+      will-change: transform;
+      transform: translate3d(0,0,0);
     }
-    ::selection { background: rgba(255, 145, 173, .3); color: white; }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: 14px;
+      transition: opacity 0.3s ease;
+    }
+
+    .glitch-flash {
+      animation: flash 0.4s ease-out;
+    }
+
+    @keyframes flash {
+      0% { filter: invert(1) hue-rotate(90deg); opacity: 1; transform: scale(1.1); }
+      20% { filter: contrast(5) brightness(2); transform: translate(5px, -5px); }
+      40% { filter: none; opacity: 0.8; transform: translate(-5px, 5px); }
+      60% { filter: invert(1); opacity: 1; transform: scale(0.95); }
+      80% { filter: contrast(2) brightness(1.5); transform: translate(10px, 0); }
+      100% { filter: none; opacity: 1; transform: scale(1); }
+    }
 
     #matrix-canvas {
       position: fixed;
       inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      opacity: .12;
+      z-index: 1;
+      opacity: 0.15;
       pointer-events: none;
     }
-    .ambient {
+
+    body::after {
+      content: "";
       position: fixed;
       inset: 0;
-      z-index: 1;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      z-index: 10;
       pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 3px,
-        rgba(0, 0, 0, .12) 4px
-      );
     }
-
-    .page {
-      position: relative;
-      z-index: 2;
-      width: min(900px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 30px 0 38px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 0 2px 18px;
-      color: var(--muted);
-      font-size: .76rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .brand { color: var(--pink); text-decoration: none; letter-spacing: .14em; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .status { display: inline-flex; align-items: center; gap: 8px; }
-    .status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #9ee6b1;
-      box-shadow: 0 0 12px rgba(158, 230, 177, .7);
-    }
-    .quiet-button {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 11px;
-      background: var(--panel-soft);
-      color: var(--muted);
-      cursor: pointer;
-      transition: border-color .2s, color .2s, background .2s;
-    }
-    .quiet-button:hover { border-color: var(--pink); color: var(--pink-bright); background: rgba(255,145,173,.08); }
 
     .terminal {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-      box-shadow: 0 24px 80px rgba(0,0,0,.48), 0 0 50px var(--glow);
+      position: relative;
+      width: min(810px, 90vw);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      padding: 29px;
+      z-index: 5;
+      visibility: hidden;
     }
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,.025);
-      color: var(--dim);
-      font-size: .76rem;
-    }
-    .window-dots { display: flex; gap: 6px; }
-    .window-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #745b66; }
-    .window-dots i:first-child { background: #ff91ad; }
-    .terminal-content { padding: clamp(20px, 5vw, 42px); }
 
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--pink);
-      font-size: .75rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
+    .terminal.visible {
+      visibility: visible;
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 8vw, 5.2rem);
-      line-height: 1.03;
-      letter-spacing: -.075em;
-      font-weight: 750;
-    }
-    h1 span { color: var(--pink); text-shadow: 0 0 30px var(--glow); }
-    .lead {
-      max-width: 610px;
-      margin: 20px 0 0;
+
+    .header {
+      font-size: 12.5px;
       color: var(--muted);
-      font-family: var(--sans);
-      font-size: clamp(1rem, 2.4vw, 1.13rem);
-      line-height: 1.8;
-    }
-    .lead strong { color: var(--text); font-weight: 600; }
-
-    .intro-console {
-      margin-top: 30px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(0,0,0,.22);
-      color: var(--muted);
-      font-size: .88rem;
-    }
-    .prompt { color: var(--pink); margin-right: 9px; }
-    #terminal-output { min-height: 7.6em; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .console-controls { display: flex; justify-content: flex-end; margin-top: 8px; }
-    .text-button {
-      border: 0;
-      padding: 3px 0;
-      background: none;
-      color: var(--pink);
-      font-size: .75rem;
-      text-decoration: underline;
-      text-decoration-color: rgba(255,145,173,.45);
-      text-underline-offset: 4px;
-      cursor: pointer;
+      margin-bottom: 19px;
+      padding-bottom: 9.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    .section {
-      margin-top: 26px;
-      padding: clamp(20px, 4vw, 30px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(13,11,16,.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    #terminal-body {
+      font-size: 13.3px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      min-height: 200px;
+      width: 100%;
     }
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    h2 { margin: 0; font-size: 1rem; color: var(--pink-bright); font-weight: 600; }
-    .section-index { color: var(--dim); font-size: .72rem; }
-    .about-copy {
-      max-width: 720px;
-      margin: 0;
-      color: var(--muted);
-      font-family: var(--sans);
-      line-height: 1.85;
-    }
-    .interest-grid, .link-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .interest {
-      padding: 14px 15px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: var(--panel-soft);
-    }
-    .interest-name { display: block; color: var(--text); font-size: .88rem; }
-    .interest-note { display: block; margin-top: 3px; color: var(--dim); font-size: .75rem; }
 
-    .link-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: var(--panel-soft);
-      text-decoration: none;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    .prompt { color: var(--accent); margin-right: 8px; }
+
+    a { 
+      color: var(--text); 
+      text-decoration: none; 
+      border-bottom: 1px dotted var(--muted);
+      transition: all 0.2s ease;
+      display: inline-block;
     }
-    .link-card:hover {
+    
+    a:hover { 
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent-glow);
       transform: translateY(-2px);
-      border-color: rgba(255,145,173,.55);
-      background: rgba(255,145,173,.07);
     }
-    .link-name { display: block; color: var(--text); font-size: .86rem; }
-    .link-description { display: block; color: var(--dim); font-size: .7rem; overflow-wrap: anywhere; }
-    .link-arrow { flex: 0 0 auto; color: var(--pink); font-size: 1rem; }
 
-    .closing {
-      margin: 28px 8px 0;
-      color: var(--dim);
-      text-align: center;
-      font-size: .76rem;
-    }
-    .closing em { color: var(--muted); font-style: normal; }
-    footer {
+    .chips {
       display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 22px;
-      padding: 0 4px;
-      color: var(--dim);
-      font-size: .7rem;
+      flex-wrap: wrap;
+      gap: 9.5px;
+      margin-top: 24px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      width: 100%;
     }
 
-    .welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: rgba(5,4,7,.96);
-      transition: opacity .45s ease, visibility .45s ease;
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 15px;
+      font-size: 11.5px;
+      color: var(--muted);
+      transition: all 0.2s ease;
     }
-    .welcome-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .welcome-inner { max-width: 520px; text-align: center; }
-    .welcome-label { color: var(--dim); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
-    .welcome-title { margin: 18px 0; color: var(--pink-bright); font-size: clamp(1.6rem, 6vw, 2.5rem); letter-spacing: -.04em; }
-    .welcome-copy { margin: 0 auto 26px; max-width: 390px; color: var(--muted); font-family: var(--sans); font-size: .95rem; }
-    .enter-button {
-      border: 1px solid var(--pink);
-      border-radius: 999px;
-      padding: 12px 22px;
-      background: rgba(255,145,173,.1);
-      color: var(--pink-bright);
-      cursor: pointer;
-      letter-spacing: .08em;
-      transition: background .2s, box-shadow .2s, transform .2s;
-    }
-    .enter-button:hover { transform: translateY(-2px); background: rgba(255,145,173,.18); box-shadow: 0 0 28px var(--glow); }
 
-    @media (max-width: 560px) {
-      .page { width: min(100% - 20px, 900px); padding-top: 16px; }
-      .topbar { font-size: .65rem; }
-      .status { display: none; }
-      .terminal { border-radius: 14px; }
-      .terminal-content { padding: 23px 18px; }
-      .intro-console { padding: 14px; font-size: .78rem; }
-      .interest-grid, .link-grid { grid-template-columns: 1fr; }
-      .section { margin-top: 14px; padding: 20px 16px; }
-      footer { flex-direction: column; align-items: center; text-align: center; }
+    .chip {
+    cursor: pointer;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-      #matrix-canvas { display: none; }
+
+    .chip.clicked {
+    animation: chipClick 0.35s ease;
     }
+
+    @keyframes chipClick {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); }
+    70% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+    }
+    
+    .chip:active {
+    transform: scale(0.9);
+    background: rgba(255,141,160,0.25);
+    }
+
+    .chip:hover {
+      background: rgba(255, 141, 160, 0.15);
+      border-color: var(--accent);
+      color: white;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 141, 160, 0.2);
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1s ease 0.5s;
+    }
+
+    .cursor::after {
+      content: '▋';
+      color: var(--accent);
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .fade-in { opacity: 1 !important; }
+    .line { margin-bottom: 4px; display: block; }
+    .seo-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Choutenshi",
-    "url": "https://choutenshi.github.io/",
-    "description": "A personal corner of the internet exploring chess, technology, and music."
-  }
-  </script>
 </head>
-<body>
-  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
-  <div class="ambient" aria-hidden="true"></div>
+<body id="body-main">
 
-  <div class="welcome-screen" id="welcome-screen">
-    <div class="welcome-inner">
-      <div class="welcome-label">a personal space on the internet</div>
-      <p class="welcome-title">Welcome to the Wired.</p>
-      <p class="welcome-copy">A small corner of the internet. Take a look around, stay a little, and see what you find.</p>
-      <button class="enter-button" id="enter-button" type="button">[ CONNECT ]</button>
-    </div>
+  <div class="seo-content">
+    <h1>Alvin Abdul</h1>
+    <p>
+    High school student, chess player, programmer,
+    pianist, technology enthusiast and musician.
+    </p>
+
+    <a href="https://github.com/choutenshi">GitHub</a>
+    <a href="https://www.instagram.com/_choutenshi/">Instagram</a>
+    <a href="https://www.youtube.com/@Choutenshii">YouTube</a>
+    <a href="https://www.reddit.com/user/Choutenz/">Reddit</a>
+    <a href="https://x.com/Choutenzhi">X</a>
+    <a href="https://www.linkedin.com/in/choutenshi">LinkedIn</a>
+    <a href="https://www.tiktok.com/@_choutenshi">Tiktok</a>
+    <a href="https://www.chess.com/member/choutenshi">Chess.com</a>
+    <a href="https://lichess.org/@/AlvinIzayoi">Lichess</a>
+    <a href="https://soundcloud.com/choutenshi">SoundCloud</a>
   </div>
 
-  <audio id="background-music" loop preload="none">
+  <div id="overlay">Connect to the Wired</div>
+
+  <div id="bg-layer"></div>
+  <canvas id="matrix-canvas"></canvas>
+
+  <audio id="bg-music" loop>
     <source src="/images/lain.mp3" type="audio/mpeg">
   </audio>
 
-  <main class="page">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Choutenshi home">CHOUTENSHI.EXE</a>
-      <div class="top-actions">
-        <span class="status">system online</span>
-        <button class="quiet-button" id="music-toggle" type="button" aria-pressed="false">♪ music: off</button>
-      </div>
-    </header>
+  <div class="terminal" id="main-terminal">
+    <div class="header">Alvin Abdul · Choutenshi</div>
+    <div id="terminal-body"></div>
+    <div class="chips" id="chips-area">
+      <div class="chip">chess gm</div>
+      <div class="chip">programmer</div>
+      <div class="chip">pianist</div>
+      <div class="chip">polyglot</div>
+    </div>
+    <div class="footer" id="footer-area">maybe it's a dream, maybe nothing else is real. But it doesn't change a thing, if I tell u how I feel.</div>
+  </div>
 
-    <section class="terminal" aria-labelledby="main-title">
-      <div class="terminal-bar">
-        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span>guest@wired: ~</span>
-        <span>v. 01</span>
-      </div>
-      <div class="terminal-content">
-        <p class="eyebrow">hello, world_</p>
-        <h1 id="main-title">I'm <span>Choutenshi.</span></h1>
-        <p class="lead">Welcome to my little corner of the internet — a place for my interests, projects, and occasional digital footprints. Mostly <strong>chess, technology, and music</strong>. The rest is still loading.</p>
+<script>
+  document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    chip.classList.add('clicked');
 
-        <div class="intro-console" aria-label="Terminal introduction">
-          <div><span class="prompt">$</span><span id="terminal-output" aria-live="polite">initializing personal profile...</span></div>
-          <div class="console-controls"><button class="text-button" id="skip-typing" type="button">skip animation</button></div>
-        </div>
-      </div>
-    </section>
+    setTimeout(() => {
+      chip.classList.remove('clicked');
+    }, 350);
+  });
+});
+  const overlay = document.getElementById('overlay');
+  const music = document.getElementById('bg-music');
+  const bg = document.getElementById('bg-layer');
+  const terminal = document.getElementById('main-terminal');
+  const bodyMain = document.getElementById('body-main');
+  
+  overlay.addEventListener('click', () => {
+    music.play();
+    bodyMain.classList.add('glitch-flash');
+    overlay.style.opacity = '0';
+    
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      terminal.classList.add('visible');
+      typeWriter();
+    }, 400);
+  });
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <h2 id="about-title">01 / about</h2>
-        <span class="section-index">who is behind the screen?</span>
-      </div>
-      <p class="about-copy">I'm an enthusiast who enjoys learning how things work and finding interesting connections between different fields. This website is an evolving personal space — not a finished portfolio, just a snapshot of what I'm into and where you can find me online.</p>
-    </section>
+  document.addEventListener('mousemove', (e) => {
+    const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
+    const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
+    bg.style.transform = `translate3d(${-moveX}px, ${-moveY}px, 0)`;
+  });
 
-    <section class="section" id="interests" aria-labelledby="interests-title">
-      <div class="section-heading">
-        <h2 id="interests-title">02 / interests</h2>
-        <span class="section-index">current rabbit holes</span>
-      </div>
-      <div class="interest-grid">
-        <div class="interest"><span class="interest-name">♟ Chess</span><span class="interest-note">patterns, strategy, and blunders.</span></div>
-        <div class="interest"><span class="interest-name">⌘ Technology</span><span class="interest-note">software, computers, and the web.</span></div>
-        <div class="interest"><span class="interest-name">♫ Music</span><span class="interest-note">listening, playing, and discovering.</span></div>
-        <div class="interest"><span class="interest-name">文 Languages</span><span class="interest-note">words, meaning, and expression.</span></div>
-      </div>
-    </section>
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, columns, drops;
 
-    <section class="section" id="links" aria-labelledby="links-title">
-      <div class="section-heading">
-        <h2 id="links-title">03 / find me elsewhere</h2>
-        <span class="section-index">other corners of the internet</span>
-      </div>
-      <nav class="link-grid" aria-label="Social and profile links">
-        <a class="link-card" href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">GitHub</span><span class="link-description">code & repositories</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.youtube.com/@Choutenshii" target="_blank" rel="noopener noreferrer"><span><span class="link-name">YouTube</span><span class="link-description">videos & uploads</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://x.com/choutenzhi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">X / Twitter</span><span class="link-description">short thoughts</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Instagram</span><span class="link-description">photos & updates</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Reddit</span><span class="link-description">discussions</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.chess.com/member/choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Chess.com</span><span class="link-description">chess profile</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://lichess.org/@/AlvinIzayoi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Lichess</span><span class="link-description">another chess profile</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://soundcloud.com/choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">SoundCloud</span><span class="link-description">audio corner</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.tiktok.com/@_choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">TikTok</span><span class="link-description">short-form posts</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.linkedin.com/in/choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">LinkedIn</span><span class="link-description">professional profile</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://www.quora.com/profile/Choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Quora</span><span class="link-description">answers & writing</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a class="link-card" href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer"><span><span class="link-name">Saweria</span><span class="link-description">support the site</span></span><span class="link-arrow" aria-hidden="true">↗</span></a>
-      </nav>
-    </section>
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    columns = Math.floor(width / 20);
+    drops = Array(columns).fill(0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
 
-    <p class="closing"><em>“Maybe it's a dream, maybe nothing else is real.”</em><br>Thanks for stopping by. See you around the Wired.</p>
-    <footer><span>© <span id="year"></span> Choutenshi</span><span>made with curiosity & a little too much screen time</span></footer>
-  </main>
-
-  <script>
-    (() => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const welcome = document.getElementById('welcome-screen');
-      const enterButton = document.getElementById('enter-button');
-      const music = document.getElementById('background-music');
-      const musicToggle = document.getElementById('music-toggle');
-      const output = document.getElementById('terminal-output');
-      const skipButton = document.getElementById('skip-typing');
-      const canvas = document.getElementById('matrix-canvas');
-      const ctx = canvas.getContext ? canvas.getContext('2d') : null;
-
-      const profileLines = [
-        'whoami',
-        'alias: Choutenshi',
-        'interests: chess / technology / music / languages',
-        'status: exploring the Wired',
-        'hint: use the links below to find me elsewhere.'
-      ];
-      const fullText = profileLines.join('\n');
-      let typingTimer = null;
-      let started = false;
-      let musicOn = false;
-
-      function finishTyping() {
-        if (typingTimer) window.clearTimeout(typingTimer);
-        typingTimer = null;
-        output.textContent = fullText;
-        skipButton.hidden = true;
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(5, 5, 5, 0.15)';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#ff8da0';
+    ctx.font = '12px monospace';
+    for (let i = 0; i < drops.length; i++) {
+      if(Math.random() > 0.985) {
+         ctx.fillText(Math.floor(Math.random() * 2), i * 20, drops[i] * 20);
       }
+      if (drops[i] * 20 > height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+    requestAnimationFrame(drawMatrix);
+  }
+  requestAnimationFrame(drawMatrix);
 
-      function typeProfile() {
-        let index = 0;
-        output.textContent = '';
-        const step = () => {
-          if (index >= fullText.length) {
-            typingTimer = null;
-            skipButton.hidden = true;
-            return;
-          }
-          output.textContent += fullText.charAt(index++);
-          typingTimer = window.setTimeout(step, reducedMotion ? 0 : 15);
-        };
-        step();
+  const commands = [
+    { type: 'cmd', text: 'whoami' },
+    { type: 'text', text: 'name: Alvin Abdul' },
+    { type: 'text', text: 'status: high school student, alive' },
+    { type: 'text', text: 'hobbies: chess · tech · music' },
+    { type: 'text', text: 'aka: Choutenshi' },
+    { type: 'br' },
+    { type: 'cmd', text: 'cat links.txt' },
+    { type: 'link', url: 'https://github.com/choutenshi' },
+    { type: 'link', url: 'https://www.youtube.com/@Choutenshii' },
+    { type: 'link', url: 'https://twitter.com/choutenzhi' },
+    { type: 'link', url: 'https://discord.gg/WNNrdNFztG' },
+    { type: 'link', url: 'https://www.instagram.com/_choutenshi/' },
+    { type: 'link', url: 'https://www.reddit.com/user/Choutenz/' },
+    { type: 'link', url: 'https://saweria.co/choutenshi' },
+    { type: 'link', url: 'mailto:choutenshi@proton.me' }
+  ];
+
+  const terminalBody = document.getElementById('terminal-body');
+  const chips = document.getElementById('chips-area');
+  const footer = document.getElementById('footer-area');
+  let cmdIndex = 0;
+
+  function typeWriter() {
+    if (cmdIndex >= commands.length) {
+      chips.classList.add('fade-in');
+      footer.classList.add('fade-in');
+      return;
+    }
+
+    const item = commands[cmdIndex];
+    const div = document.createElement('div');
+    div.className = 'line';
+    if (item.type === 'cmd') {
+      const p = document.createElement('span');
+      p.className = 'prompt';
+      p.textContent = '$ ';
+      div.appendChild(p);
+    }
+    terminalBody.appendChild(div);
+
+    if (item.type === 'br') {
+      div.innerHTML = '&nbsp;';
+      cmdIndex++;
+      setTimeout(typeWriter, 40);
+      return;
+    }
+
+    let content = item.type === 'link' ? item.url : item.text;
+    let charIndex = 0;
+    let targetNode = div;
+
+    if (item.type === 'link') {
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.target = "_blank";
+      div.appendChild(a);
+      targetNode = a;
+    }
+
+    div.classList.add('cursor');
+
+    function typeChar() {
+      if (charIndex < content.length) {
+        targetNode.textContent += content.charAt(charIndex);
+        charIndex++;
+        let delay = Math.random() * 25 + 5; 
+        if (Math.random() < 0.05) delay += 120; 
+        setTimeout(typeChar, delay);
+      } else {
+        div.classList.remove('cursor');
+        cmdIndex++;
+        setTimeout(typeWriter, 50);
       }
+    }
+    typeChar();
+}
 
-      function enterSite() {
-        if (started) return;
-        started = true;
-        welcome.classList.add('is-hidden');
-        typeProfile();
-        if (!reducedMotion) startMatrix();
-      }
-
-      enterButton.addEventListener('click', enterSite);
-      welcome.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          if (event.target === welcome) {
-            event.preventDefault();
-            enterSite();
-          }
-        }
-      });
-      skipButton.addEventListener('click', finishTyping);
-
-      async function toggleMusic() {
-        if (musicOn) {
-          music.pause();
-          musicOn = false;
-        } else {
-          try {
+document.addEventListener("visibilitychange", async () => {
+    if (document.hidden) {
+        music.pause();
+    } else {
+        try {
             await music.play();
-            musicOn = true;
-          } catch (_) {
-            musicOn = false;
-          }
-        }
-        musicToggle.textContent = musicOn ? '♪ music: on' : '♪ music: off';
-        musicToggle.setAttribute('aria-pressed', String(musicOn));
-      }
-      musicToggle.addEventListener('click', toggleMusic);
-      music.addEventListener('pause', () => {
-        musicOn = false;
-        musicToggle.textContent = '♪ music: off';
-        musicToggle.setAttribute('aria-pressed', 'false');
-      });
-      music.addEventListener('play', () => {
-        musicOn = true;
-        musicToggle.textContent = '♪ music: on';
-        musicToggle.setAttribute('aria-pressed', 'true');
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden && musicOn) music.pause();
-        if (document.hidden) stopMatrix();
-        else if (started && !reducedMotion) startMatrix();
-      });
-
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      let animationFrame = null;
-      let canvasWidth = 0;
-      let canvasHeight = 0;
-      let drops = [];
-      let lastFrame = 0;
-
-      function resizeCanvas() {
-        if (!ctx) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvasWidth = window.innerWidth;
-        canvasHeight = window.innerHeight;
-        canvas.width = Math.floor(canvasWidth * dpr);
-        canvas.height = Math.floor(canvasHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drops = Array.from({ length: Math.ceil(canvasWidth / 22) }, () => Math.random() * -30);
-      }
-
-      function drawMatrix(timestamp) {
-        if (!ctx || document.hidden || !started || reducedMotion) {
-          animationFrame = null;
-          return;
-        }
-        if (timestamp - lastFrame < 55) {
-          animationFrame = requestAnimationFrame(drawMatrix);
-          return;
-        }
-        lastFrame = timestamp;
-        ctx.fillStyle = 'rgba(8, 7, 10, .16)';
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-        ctx.fillStyle = '#ff91ad';
-        ctx.font = '12px monospace';
-        for (let i = 0; i < drops.length; i++) {
-          if (Math.random() > .45) ctx.fillText(Math.random() > .5 ? '0' : '1', i * 22, drops[i] * 18);
-          drops[i] += .45 + Math.random() * .45;
-          if (drops[i] * 18 > canvasHeight && Math.random() > .98) drops[i] = Math.random() * -12;
-        }
-        animationFrame = requestAnimationFrame(drawMatrix);
-      }
-
-      function startMatrix() {
-        if (!ctx || animationFrame !== null || document.hidden || reducedMotion) return;
-        animationFrame = requestAnimationFrame(drawMatrix);
-      }
-      function stopMatrix() {
-        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
-
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-      window.addEventListener('pagehide', stopMatrix);
-    })();
-  </script>
+        } catch (_) {}
+    }
+});
+</script>
 </body>
 </html>
