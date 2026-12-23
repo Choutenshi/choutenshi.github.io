@@ -200,54 +200,6 @@
       transform: translateY(-2px);
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9.5px;
-      margin-top: 24px;
-      opacity: 0;
-      transition: opacity 1s ease;
-      width: 100%;
-    }
-
-    .chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 15px;
-      font-size: 11.5px;
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-
-    .chip {
-    cursor: pointer;
-    }
-
-    .chip.clicked {
-    animation: chipClick 0.35s ease;
-    }
-
-    @keyframes chipClick {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.08); }
-    70% { transform: scale(0.97); }
-    100% { transform: scale(1); }
-    }
-    
-    .chip:active {
-    transform: scale(0.9);
-    background: rgba(255,141,160,0.25);
-    }
-
-    .chip:hover {
-      background: rgba(255, 141, 160, 0.15);
-      border-color: var(--accent);
-      color: white;
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 5px 15px rgba(255, 141, 160, 0.2);
-    }
-
     .footer {
       margin-top: 24px;
       font-size: 10.5px;
@@ -308,25 +260,10 @@
   <div class="terminal" id="main-terminal">
     <div class="header">Alvin Abdul · Choutenshi</div>
     <div id="terminal-body"></div>
-    <div class="chips" id="chips-area">
-      <div class="chip">chess gm</div>
-      <div class="chip">programmer</div>
-      <div class="chip">pianist</div>
-      <div class="chip">polyglot</div>
-    </div>
     <div class="footer" id="footer-area">maybe it's a dream, maybe nothing else is real. But it doesn't change a thing, if I tell u how I feel.</div>
   </div>
 
 <script>
-  document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    chip.classList.add('clicked');
-
-    setTimeout(() => {
-      chip.classList.remove('clicked');
-    }, 350);
-  });
-});
   const overlay = document.getElementById('overlay');
   const music = document.getElementById('bg-music');
   const bg = document.getElementById('bg-layer');
@@ -388,24 +325,22 @@
     { type: 'text', text: 'aka: Choutenshi' },
     { type: 'br' },
     { type: 'cmd', text: 'cat links.txt' },
-    { type: 'link', url: 'https://github.com/choutenshi' },
-    { type: 'link', url: 'https://www.youtube.com/@Choutenshii' },
-    { type: 'link', url: 'https://twitter.com/choutenzhi' },
-    { type: 'link', url: 'https://discord.gg/WNNrdNFztG' },
-    { type: 'link', url: 'https://www.instagram.com/_choutenshi/' },
-    { type: 'link', url: 'https://www.reddit.com/user/Choutenz/' },
-    { type: 'link', url: 'https://saweria.co/choutenshi' },
-    { type: 'link', url: 'mailto:choutenshi@proton.me' }
+    { type: 'link', text: 'GitHub', url: 'https://github.com/choutenshi' },
+    { type: 'link', text: 'YouTube', url: 'https://www.youtube.com/@Choutenshii' },
+    { type: 'link', text: 'Twitter', url: 'https://twitter.com/choutenzhi' },
+    { type: 'link', text: 'Discord', url: 'https://discord.gg/WNNrdNFztG' },
+    { type: 'link', text: 'Instagram', url: 'https://www.instagram.com/_choutenshi/' },
+    { type: 'link', text: 'Reddit', url: 'https://www.reddit.com/user/Choutenz/' },
+    { type: 'link', text: 'Saweria', url: 'https://saweria.co/choutenshi' },
+    { type: 'link', text: 'Email', url: 'mailto:choutenshi@proton.me' }
   ];
 
   const terminalBody = document.getElementById('terminal-body');
-  const chips = document.getElementById('chips-area');
   const footer = document.getElementById('footer-area');
   let cmdIndex = 0;
 
   function typeWriter() {
     if (cmdIndex >= commands.length) {
-      chips.classList.add('fade-in');
       footer.classList.add('fade-in');
       return;
     }
@@ -428,7 +363,7 @@
       return;
     }
 
-    let content = item.type === 'link' ? item.url : item.text;
+    let content = item.type === 'link' ? item.text : item.text;
     let charIndex = 0;
     let targetNode = div;
 
