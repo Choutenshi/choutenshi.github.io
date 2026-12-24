@@ -498,6 +498,7 @@
     function animateConfetti(now) {
       const elapsed = now - startedAt;
       confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      confettiContext.globalAlpha = elapsed > 2200 ? Math.max(0, 1 - (elapsed - 2200) / 800) : 1;
 
       particles.forEach((particle) => {
         particle.x += particle.drift;
