@@ -365,6 +365,54 @@
     }
 
 
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 8px;
+    }
+    .archive-card {
+      min-width: 0;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid rgba(255, 141, 160, 0.22);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      overflow: hidden;
+    }
+    .archive-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 7px;
+      filter: saturate(.82) contrast(1.04);
+      transition: filter .25s ease, transform .25s ease;
+    }
+    .archive-card:hover img {
+      filter: saturate(1) contrast(1.04);
+      transform: scale(1.015);
+    }
+    .archive-card figcaption {
+      padding: 9px 2px 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .archive-card .archive-index {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      margin-bottom: 4px;
+      letter-spacing: .8px;
+    }
+    @media (max-width: 440px) {
+      .archive-grid { gap: 8px; }
+      .archive-card { padding: 6px; }
+      .archive-card figcaption { font-size: 10px; }
+    }
+
+
   </style>
 </head>
 <body id="body-main">
