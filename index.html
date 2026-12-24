@@ -364,6 +364,54 @@
       }
     }
 
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 8px;
+    }
+    .archive-card {
+      min-width: 0;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid rgba(255, 141, 160, 0.22);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      overflow: hidden;
+    }
+    .archive-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 7px;
+      filter: saturate(.82) contrast(1.04);
+      transition: filter .25s ease, transform .25s ease;
+    }
+    .archive-card:hover img {
+      filter: saturate(1) contrast(1.04);
+      transform: scale(1.015);
+    }
+    .archive-card figcaption {
+      padding: 9px 2px 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .archive-card .archive-index {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      margin-bottom: 4px;
+      letter-spacing: .8px;
+    }
+    @media (max-width: 440px) {
+      .archive-grid { gap: 8px; }
+      .archive-card { padding: 6px; }
+      .archive-card figcaption { font-size: 10px; }
+    }
+
   </style>
 </head>
 <body id="body-main">
@@ -384,6 +432,27 @@
     <h2 class="section-title">A little wish for your next chapter</h2>
     <p class="intro">Semoga kamu selalu diberi kesehatan, ketenangan hati, dan keberanian untuk mengejar apa pun yang sedang kamu perjuangkan. Semoga setiap usaha menemukan jalannya, setiap kesulitan mengajarkan sesuatu yang berharga, dan setiap doa baik perlahan menjadi nyata.</p>
     <p class="intro">Jangan lupa menikmati prosesnya, merayakan pencapaian kecil, dan tetap jadi Budi yang membawa warna bagi orang-orang di sekitarnya. May this year be kinder, brighter, and full of meaningful moments. You deserve good things ahead.</p>
+
+    <h2 class="section-title">TRANSMISSION_02 // ARCHIVE OF ACHIEVEMENT</h2>
+    <p class="intro">A few moments worth keeping. A record of dedication, gratitude, and the people who shared the journey.</p>
+    <div class="archive-grid" aria-label="Budi's achievement photo archive">
+      <figure class="archive-card">
+        <img src="/images/budi/01.webp" alt="Budi wearing his achievement sash and medal beneath the open sky" loading="lazy">
+        <figcaption><span class="archive-index">FRAME_001</span>A moment to look back on how far you've come.</figcaption>
+      </figure>
+      <figure class="archive-card">
+        <img src="/images/budi/02.webp" alt="Budi respectfully greeting his teacher at the ceremony" loading="lazy">
+        <figcaption><span class="archive-index">FRAME_002</span>For every lesson, every prayer, and every guiding hand.</figcaption>
+      </figure>
+      <figure class="archive-card">
+        <img src="/images/budi/03.webp" alt="Budi holding his achievement medal in front of the ceremony backdrop" loading="lazy">
+        <figcaption><span class="archive-index">FRAME_003</span>Hard work, patience, and a milestone earned.</figcaption>
+      </figure>
+      <figure class="archive-card">
+        <img src="/images/budi/04.webp" alt="Budi standing with two friends, holding their certificates" loading="lazy">
+        <figcaption><span class="archive-index">FRAME_004</span>Good memories are even better when shared.</figcaption>
+      </figure>
+    </div>
     <div class="footer" id="footer-area">with warm wishes, Alvin · end of transmission.</div>
   </main>
   <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
