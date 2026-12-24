@@ -96,9 +96,8 @@
       color: var(--text);
       font-family: var(--font);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       overflow-x: hidden;
       overflow-y: auto;
       position: relative;
@@ -329,85 +328,6 @@
       transition: opacity 1s ease 0.5s;
     }
 
-    /* Creator section: isolated styles to avoid changing Budi's page components. */
-    .creator-section {
-      position: relative;
-      width: min(810px, 90vw);
-      margin: 0 0 32px;
-      padding: 29px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-      z-index: 5;
-    }
-
-    .creator-identity {
-      color: var(--muted);
-      font-size: 12.5px;
-      margin-bottom: 19px;
-      padding-bottom: 9.5px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .creator-title {
-      margin: 0 0 8px;
-      color: var(--text);
-      font-family: 'Tiny5', sans-serif;
-      font-size: clamp(22px, 4vw, 30px);
-    }
-
-    .creator-copy {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .creator-links-title {
-      margin: 22px 0 10px;
-      color: var(--accent);
-      font-family: 'Tiny5', sans-serif;
-      font-size: 12.5px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .creator-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .creator-links a {
-      display: inline-block;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      font-size: 11.5px;
-      line-height: 1.4;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .creator-links a:hover {
-      border-color: var(--accent);
-      background: rgba(255,141,160,0.15);
-      color: white;
-    }
-
-    .creator-note {
-      margin: 24px 0 0;
-      color: rgba(255,255,255,0.3);
-      font-size: 10.5px;
-      line-height: 1.6;
-      text-align: center;
-    }
-
     .cursor::after {
       content: '▋';
       color: var(--accent);
@@ -489,84 +409,7 @@
     <div class="footer" id="footer-area">from alvin aka choutenshi, end of transmission.</div>
 
   </main>
-  <section class="creator-section" aria-labelledby="creator-heading">
-    <div class="creator-identity">Alvin Abdul · Choutenshi</div>
-    <h2 class="creator-title" id="creator-heading">Hi, I'm Choutenshi.</h2>
-    <p class="creator-copy">I write code, play piano, and occasionally put my thoughts into essays. I use Arch, by the way, and I share bits of what I work on online, from small GitHub projects to philosophical discussions. I guess I just enjoy making things and exploring ideas. Anyway, here are my links. Feel free to take a look.</p>
-    <h3 class="creator-links-title">Find me online</h3>
-    <nav class="creator-links" aria-label="Find Alvin online">
-      <a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.youtube.com/@Choutenshii" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="https://x.com/choutenzhi" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="https://discord.gg/WNNrdNFztG" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer">Reddit</a>
-      <a href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer">Saweria</a>
-      <a href="mailto:choutenshi@proton.me">Email</a>
-    </nav>
-    <p class="creator-note">maybe it's a dream, maybe nothing else is real. but it doesn't change a thing, if i tell u how i feel.</p>
-  </section>
-
-  <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
-
-<script>
-  document.documentElement.classList.remove('no-js');
-  const overlay = document.getElementById('overlay');
-  const music = document.getElementById('bg-music');
-  const muteButton = document.getElementById('mute-button');
-  const bg = document.getElementById('bg-layer');
-  const terminal = document.getElementById('main-terminal');
-  const bodyMain = document.getElementById('body-main');
-  let hasEntered = false;
-  const intro = terminal.querySelector('.intro');
-  const introText = intro.textContent;
-
-  function typeIntro() {
-    if (reducedMotion.matches) return;
-
-    const characters = Array.from(introText);
-    let characterIndex = 0;
-    intro.textContent = '';
-    intro.classList.add('cursor');
-
-    function typeCharacter() {
-      if (characterIndex >= characters.length) {
-        intro.classList.remove('cursor');
-        return;
-      }
-
-      intro.textContent += characters[characterIndex++];
-      let delay = Math.random() * 16 + 12;
-      if (Math.random() < 0.04) delay += Math.random() * 130 + 90;
-      setTimeout(typeCharacter, delay);
-    }
-
-    setTimeout(typeCharacter, 120);
-  }
-  
-  overlay.addEventListener('click', async () => {
-    if (hasEntered) return;
-    hasEntered = true;
-    startMatrix();
-    bodyMain.classList.add('glitch-flash');
-    overlay.setAttribute('aria-expanded', 'true');
-    muteButton.hidden = false;
-    overlay.style.opacity = '0';
-    
-    setTimeout(() => {
-      overlay.style.display = 'none';
-      terminal.classList.add('visible');
-      typeIntro();
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
-
-    try {
-      await music.play();
-    } catch (error) {
-      console.error('Background audio could not be played:', error);
-    }
-  });
-
-  document.addEventListener('mousemove', (e) => {
+dEventListener('mousemove', (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
     const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
