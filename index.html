@@ -365,53 +365,6 @@
     }
 
 
-    .personal-divider {\n      width: 100%;\n      margin: 34px 0 24px;\n      border-top: 1px solid rgba(255, 141, 160, 0.2);\n    }\n    .personal-section .header {\n      color: rgba(255, 182, 193, 0.72);\n    }\n\n    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 16px 0 8px;
-    }
-    .archive-card {
-      min-width: 0;
-      margin: 0;
-      padding: 8px;
-      border: 1px solid rgba(255, 141, 160, 0.22);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.035);
-      overflow: hidden;
-    }
-    .archive-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 7px;
-      filter: saturate(.82) contrast(1.04);
-      transition: filter .25s ease, transform .25s ease;
-    }
-    .archive-card:hover img {
-      filter: saturate(1) contrast(1.04);
-      transform: scale(1.015);
-    }
-    .archive-card figcaption {
-      padding: 9px 2px 2px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.55;
-    }
-    .archive-card .archive-index {
-      display: block;
-      color: var(--accent);
-      font-size: 10px;
-      margin-bottom: 4px;
-      letter-spacing: .8px;
-    }
-    @media (max-width: 440px) {
-      .archive-grid { gap: 8px; }
-      .archive-card { padding: 6px; }
-      .archive-card figcaption { font-size: 10px; }
-    }
-
   </style>
 </head>
 <body id="body-main">
@@ -455,33 +408,6 @@
     </div>
     <div class="footer" id="footer-area">from alvin aka choutenshi, end of transmission.</div>
 
-    <div class="personal-divider" aria-hidden="true"></div>
-    <section class="personal-section" aria-labelledby="personal-heading">
-      <div class="header">TRANSMISSION_03 · THE PERSON BEHIND THE PAGE</div>
-      <h2 class="section-title" id="personal-heading">A little corner of the Wired</h2>
-      <p class="intro">I'm Alvin, though most places know me as Choutenshi. I enjoy building things with code, exploring Linux, playing piano, and putting curious thoughts into writing. Some days that means working on a small project; other days, getting lost in a chess position or following an idea just to see where it leads.</p>
-      <p class="intro">This page was made for a friend, but this little corner is mine. If you're curious about what I make, play, or write, you can find me around the web.</p>
-
-      <h3 class="section-title">Find me online</h3>
-      <div class="links-grid" aria-label="Alvin's social links">
-        <span class="line link-line"><a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-        <span class="line link-line"><a href="https://www.youtube.com/@Choutenshii" target="_blank" rel="noopener noreferrer">YouTube</a></span>
-        <span class="line link-line"><a href="https://x.com/choutenzhi" target="_blank" rel="noopener noreferrer">X</a></span>
-        <span class="line link-line"><a href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
-        <span class="line link-line"><a href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer">Reddit</a></span>
-        <span class="line link-line"><a href="https://www.linkedin.com/in/choutenshi" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-        <span class="line link-line"><a href="https://www.chess.com/member/choutenshi" target="_blank" rel="noopener noreferrer">Chess.com</a></span>
-        <span class="line link-line"><a href="https://lichess.org/@/AlvinIzayoi" target="_blank" rel="noopener noreferrer">Lichess</a></span>
-        <span class="line link-line"><a href="https://www.quora.com/profile/Choutenshi" target="_blank" rel="noopener noreferrer">Quora</a></span>
-        <span class="line link-line"><a href="https://soundcloud.com/choutenshi" target="_blank" rel="noopener noreferrer">SoundCloud</a></span>
-        <span class="line link-line"><a href="https://open.spotify.com/user/31gearpw6v75d2reotgutyhx2dii" target="_blank" rel="noopener noreferrer">Spotify</a></span>
-        <span class="line link-line"><a href="https://steamcommunity.com/id/choutenshi" target="_blank" rel="noopener noreferrer">Steam</a></span>
-        <span class="line link-line"><a href="https://myanimelist.net/profile/Choutenshi" target="_blank" rel="noopener noreferrer">MyAnimeList</a></span>
-        <span class="line link-line"><a href="https://id.pinterest.com/alvinizayoi/" target="_blank" rel="noopener noreferrer">Pinterest</a></span>
-        <span class="line link-line"><a href="mailto:choutenshi@proton.me">Email</a></span>
-      </div>
-      <div class="footer">Choutenshi · somewhere on the Wired.</div>
-    </section>
   </main>
   <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
 
