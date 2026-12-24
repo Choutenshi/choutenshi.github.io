@@ -409,7 +409,66 @@
     <div class="footer" id="footer-area">from alvin aka choutenshi, end of transmission.</div>
 
   </main>
-dEventListener('mousemove', (e) => {
+  <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  const overlay = document.getElementById('overlay');
+  const music = document.getElementById('bg-music');
+  const muteButton = document.getElementById('mute-button');
+  const bg = document.getElementById('bg-layer');
+  const terminal = document.getElementById('main-terminal');
+  const bodyMain = document.getElementById('body-main');
+  let hasEntered = false;
+  const intro = terminal.querySelector('.intro');
+  const introText = intro.textContent;
+
+  function typeIntro() {
+    if (reducedMotion.matches) return;
+
+    const characters = Array.from(introText);
+    let characterIndex = 0;
+    intro.textContent = '';
+    intro.classList.add('cursor');
+
+    function typeCharacter() {
+      if (characterIndex >= characters.length) {
+        intro.classList.remove('cursor');
+        return;
+      }
+
+      intro.textContent += characters[characterIndex++];
+      let delay = Math.random() * 16 + 12;
+      if (Math.random() < 0.04) delay += Math.random() * 130 + 90;
+      setTimeout(typeCharacter, delay);
+    }
+
+    setTimeout(typeCharacter, 120);
+  }
+  
+  overlay.addEventListener('click', async () => {
+    if (hasEntered) return;
+    hasEntered = true;
+    startMatrix();
+    bodyMain.classList.add('glitch-flash');
+    overlay.setAttribute('aria-expanded', 'true');
+    muteButton.hidden = false;
+    overlay.style.opacity = '0';
+    
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      terminal.classList.add('visible');
+      typeIntro();
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+
+    try {
+      await music.play();
+    } catch (error) {
+      console.error('Background audio could not be played:', error);
+    }
+  });
+
+  document.addEventListener('mousemove', (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
     const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
