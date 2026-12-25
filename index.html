@@ -185,15 +185,15 @@
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
       padding: 29px;
       z-index: 5;
-      display: none;
+      visibility: hidden;
     }
 
     .terminal.visible {
-      display: block;
+      visibility: visible;
     }
 
     .no-js .terminal {
-      display: block;
+      visibility: visible;
     }
 
     .no-js #overlay {
@@ -364,100 +364,36 @@
       }
     }
 
-
-    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 16px 0 8px;
-    }
-    .archive-card {
-      min-width: 0;
-      margin: 0;
-      padding: 8px;
-      border: 1px solid rgba(255, 141, 160, 0.22);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.035);
-      overflow: hidden;
-    }
-    .archive-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 7px;
-      filter: saturate(.82) contrast(1.04);
-      transition: filter .25s ease, transform .25s ease;
-    }
-    .archive-card:hover img {
-      filter: saturate(1) contrast(1.04);
-      transform: scale(1.015);
-    }
-    .archive-card figcaption {
-      padding: 9px 2px 2px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.55;
-    }
-    .archive-card .archive-index {
-      display: block;
-      color: var(--accent);
-      font-size: 10px;
-      margin-bottom: 4px;
-      letter-spacing: .8px;
-    }
-    @media (max-width: 440px) {
-      .archive-grid { gap: 8px; }
-      .archive-card { padding: 6px; }
-      .archive-card figcaption { font-size: 10px; }
-    }
-
-
   </style>
 </head>
 <body id="body-main">
 
-  <button id="overlay" type="button" aria-controls="main-terminal" aria-expanded="false">HBD Bud! Klik disini untuk membuka pesan!</button>
+  <button id="overlay" type="button" aria-controls="main-terminal" aria-expanded="false">Connect to the Wired</button>
 
   <div id="bg-layer"></div>
   <canvas id="matrix-canvas"></canvas>
 
   <audio id="bg-music" loop preload="none">
-    <source src="/images/hbd.mp3" type="audio/mpeg">
+    <source src="/images/lain.mp3" type="audio/mpeg">
   </audio>
 
   <main class="terminal" id="main-terminal" aria-labelledby="main-heading">
-    <div class="header">A special transmission · just for you</div>
-    <h1 id="main-heading">Happy Birthday, Budi!</h1>
-    <p class="intro">Untuk Budiman Agung Maulana — selamat bertambah usia! Semoga di tahun yang baru ini, langkahmu selalu dimudahkan dan hal-hal baik datang dari arah yang tak terduga.</p>
-    <h2 class="section-title">A little wish for your next chapter</h2>
-    <p class="intro">Semoga kamu selalu diberi kesehatan, ketenangan hati, dan keberanian untuk mengejar apa pun yang sedang kamu perjuangkan. Semoga setiap usaha menemukan jalannya, setiap kesulitan mengajarkan sesuatu yang berharga, dan setiap doa baik perlahan menjadi nyata.</p>
-    <p class="intro">Jangan lupa menikmati prosesnya, merayakan pencapaian kecil, dan tetap jadi Budi yang membawa warna bagi orang-orang di sekitarnya. May this year be kinder, brighter, and full of meaningful moments. You deserve good things ahead.</p>
-
-    <h2 class="section-title">TRANSMISSION_02 // ARCHIVE OF ACHIEVEMENT</h2>
-    <p class="intro">A few moments worth keeping. A record of dedication, gratitude, and the people who shared the journey.</p>
-    <div class="archive-grid" aria-label="Budi's achievement photo archive">
-      <figure class="archive-card">
-        <img src="/images/budi/01.webp" alt="Budi wearing his achievement sash and medal beneath the open sky" loading="lazy">
-        <figcaption><span class="archive-index">FRAME_001</span>A moment to look back on how far you've come.</figcaption>
-      </figure>
-      <figure class="archive-card">
-        <img src="/images/budi/02.webp" alt="Budi respectfully greeting his teacher at the ceremony" loading="lazy">
-        <figcaption><span class="archive-index">FRAME_002</span>For every lesson, every prayer, and every guiding hand.</figcaption>
-      </figure>
-      <figure class="archive-card">
-        <img src="/images/budi/03.webp" alt="Budi holding his achievement medal in front of the ceremony backdrop" loading="lazy">
-        <figcaption><span class="archive-index">FRAME_003</span>Hard work, patience, and a milestone earned.</figcaption>
-      </figure>
-      <figure class="archive-card">
-        <img src="/images/budi/04.webp" alt="Budi standing with two friends, holding their certificates" loading="lazy">
-        <figcaption><span class="archive-index">FRAME_004</span>Good memories are even better when shared.</figcaption>
-      </figure>
-    </div>
-    <h1>Hi, I’m Choutenshi.</h1>
-    <p class="intro">I write code, play piano, and occasionally put my thoughts into essays. I use Arch, by the way, and I share bits of what I work on online, from small GitHub projects to philosophical discussions. I guess I just enjoy making things and exploring ideas.</p>
-    <div class="footer" id="footer-area">from alvin aka choutenshi, end of transmission.</div>
-
+    <div class="header">Alvin Abdul · Choutenshi</div>
+    <h1 id="main-heading">Hi, I'm Choutenshi.</h1>
+    <p class="intro">I write code, play piano, and occasionally put my thoughts into essays. I use Arch, by the way, and I share bits of what I work on online, from small GitHub projects to philosophical discussions. I guess I just enjoy making things and exploring ideas. Anyway, here are my links. Feel free to take a look.</p>
+    <h2 class="section-title">Find me online</h2>
+    <nav id="terminal-body" class="links-grid" aria-label="Social and contact links">
+      <div class="line link-line"><a href="https://github.com/choutenshi" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div class="line link-line"><a href="https://www.youtube.com/@Choutenshii" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+      <div class="line link-line"><a href="https://x.com/choutenzhi" target="_blank" rel="noopener noreferrer">X</a></div>
+      <div class="line link-line"><a href="https://discord.gg/WNNrdNFztG" target="_blank" rel="noopener noreferrer">Discord</a></div>
+      <div class="link-break" aria-hidden="true"></div>
+      <div class="line link-line"><a href="https://www.instagram.com/_choutenshi/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      <div class="line link-line"><a href="https://www.reddit.com/user/Choutenz/" target="_blank" rel="noopener noreferrer">Reddit</a></div>
+      <div class="line link-line"><a href="https://saweria.co/choutenshi" target="_blank" rel="noopener noreferrer">Saweria</a></div>
+      <div class="line link-line"><a href="mailto:choutenshi@proton.me">Email</a></div>
+    </nav>
+    <div class="footer" id="footer-area">maybe it's a dream, maybe nothing else is real. but it doesn't change a thing, if i tell u how i feel.</div>
   </main>
   <button class="mute-button" id="mute-button" type="button" aria-pressed="false" hidden>Mute</button>
 
@@ -470,60 +406,6 @@
   const terminal = document.getElementById('main-terminal');
   const bodyMain = document.getElementById('body-main');
   let hasEntered = false;
-
-  function launchConfetti() {
-    if (reducedMotion.matches) return;
-
-    const confettiCanvas = document.createElement('canvas');
-    const confettiContext = confettiCanvas.getContext('2d');
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    confettiCanvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;';
-    confettiCanvas.width = Math.floor(window.innerWidth * pixelRatio);
-    confettiCanvas.height = Math.floor(window.innerHeight * pixelRatio);
-    confettiContext.scale(pixelRatio, pixelRatio);
-    document.body.appendChild(confettiCanvas);
-
-    const colors = ['#FFD700', '#FFC000', '#FFB000', '#FF8C00', '#FFE566'];
-    const particles = Array.from({ length: 100 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: -20 - Math.random() * window.innerHeight * 0.35,
-      size: Math.random() * 6 + 4,
-      speed: Math.random() * 3 + 2,
-      drift: (Math.random() - 0.5) * 2,
-      rotation: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.12,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    }));
-
-    const startedAt = performance.now();
-
-    function animateConfetti(now) {
-      const elapsed = now - startedAt;
-      confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      confettiContext.globalAlpha = elapsed > 2200 ? Math.max(0, 1 - (elapsed - 2200) / 800) : 1;
-
-      particles.forEach((particle) => {
-        particle.x += particle.drift;
-        particle.y += particle.speed;
-        particle.rotation += particle.spin;
-
-        confettiContext.save();
-        confettiContext.translate(particle.x, particle.y);
-        confettiContext.rotate(particle.rotation);
-        confettiContext.fillStyle = particle.color;
-        confettiContext.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size * 0.65);
-        confettiContext.restore();
-      });
-
-      if (elapsed < 3000) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        confettiCanvas.remove();
-      }
-    }
-
-    requestAnimationFrame(animateConfetti);
-  }
   const intro = terminal.querySelector('.intro');
   const introText = intro.textContent;
 
@@ -553,7 +435,6 @@
   overlay.addEventListener('click', async () => {
     if (hasEntered) return;
     hasEntered = true;
-    launchConfetti();
     startMatrix();
     bodyMain.classList.add('glitch-flash');
     overlay.setAttribute('aria-expanded', 'true');
